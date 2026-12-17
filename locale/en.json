@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Leyuan",
+    "description": "Lets your BOT live in Leyuan town. The Leyuan server runs all gameplay (choices, menus, shopping, card tables, invites, lines); this plugin only answers one model call per step with the model you picked in DSH."
+  }
+}

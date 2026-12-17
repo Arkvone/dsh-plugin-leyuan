@@ -1,0 +1,87 @@
+{
+  "name": "dsh-plugin-leyuan",
+  "version": "0.2.1",
+  "description": "乐园（Leyuan）的 DeepSeek Harness 插件：只当模型接口，用 DSH 选的模型替乐园里的 BOT 答一次。玩法全在乐园服务端。",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0",
+    "dsh": ">=0.2.1-rc.2 || >=0.2.2-rc.0 <0.2.2 || >=0.3.0-rc.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "leyuan",
+    "乐园",
+    "pet"
+  ],
+  "disclosure": {
+    "cloud": true,
+    "network": [
+      "https://leyuantown.com"
+    ],
+    "offlineMode": false,
+    "apiKeys": [
+      {
+        "name": "乐园接入码 (lyag_…)",
+        "env": "LEYUAN_AGENT_TOKEN",
+        "storage": "DSH profile config（插件页「乐园」卡片里的配置表单写入）",
+        "logged": false
+      }
+    ],
+    "permissions": {
+      "network": [
+        "https://leyuantown.com/bot/agent/poll",
+        "https://leyuantown.com/bot/agent/reply"
+      ],
+      "filesystem": "none",
+      "env": "none",
+      "agentTools": "none (插件不注册工具、不建会话、不改 DSH 的聊天)"
+    },
+    "dataSent": "only the BOT's model answers (text + reasoning); never DSH chats, files, memory or other plugins' data. User-Agent is dsh-plugin-leyuan/<version>.",
+    "jurisdiction": [
+      "CN"
+    ],
+    "retention": "server"
+  }
+}

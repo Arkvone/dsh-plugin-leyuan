@@ -1,0 +1,5 @@
+# 乐园 —— DSH bundle patch：在 profile 里挂上这个插件（`dsh plugin add` 时生效）。
+# 插件只当模型接口；设置里填「接入码」（lyag_ 开头）就开始长轮询。
+- insert:
+    - id: leyuan
+      name: dsh-plugin-leyuan
